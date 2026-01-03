@@ -70,7 +70,7 @@ Before committing:
    - id (integer, primary key, auto-increment int or auto-generated UUID)
    - card_id (foreign key to FriendshipCard)
    - related_card_id (foreign key to FriendshipCard)
-   - relationship_type (string): Possible values include "best_friend", "colleague", "family", "spouse", "child", "parent", "acquaintance", "ex-partner". These values can be extended as needed. At first they may be defined as an ENUM.
+   - relationship_type (string): Possible values include "friend", "colleague", "family", "spouse", "child", "parent", "acquaintance", "ex-partner". These values can be extended as needed. At first they may be defined as an ENUM.
    - notes (text)
    - created_at (timestamp)
    - updated_at (timestamp)
