@@ -18,112 +18,112 @@
                 <div class="grid grid-cols-2 gap-4 mb-6">
                     <div>
                         <label for="first_name" class="block text-sm font-medium text-primary-dark mb-2">First Name *</label>
-                        <input type="text" name="first_name" id="first_name" value="{{ old('first_name', $card->first_name) }}" required 
+                        <input type="text" name="first_name" id="first_name" @error('first_name') aria-invalid="true" aria-describedby="first_name-error" @enderror value="{{ old('first_name', $card->first_name) }}" required
                                class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                         @error('first_name')
-                            <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                            <p id="first_name-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div>
                         <label for="last_name" class="block text-sm font-medium text-primary-dark mb-2">Last Name *</label>
-                        <input type="text" name="last_name" id="last_name" value="{{ old('last_name', $card->last_name) }}" required 
+                        <input type="text" name="last_name" id="last_name" @error('last_name') aria-invalid="true" aria-describedby="last_name-error" @enderror value="{{ old('last_name', $card->last_name) }}" required
                                class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                         @error('last_name')
-                            <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                            <p id="last_name-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
 
                 <div class="mb-6">
                     <label for="unique_name" class="block text-sm font-medium text-primary-dark mb-2">Unique Name * <span class="text-primary-danger text-sm">(auto-generated)</span></label>
-                    <input type="text" name="unique_name" id="unique_name" value="{{ old('unique_name', $card->unique_name) }}" required 
+                    <input type="text" name="unique_name" id="unique_name" @error('unique_name') aria-invalid="true" aria-describedby="unique_name-error" @enderror value="{{ old('unique_name', $card->unique_name) }}" required
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('unique_name')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="unique_name-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="address" class="block text-sm font-medium text-primary-dark mb-2">Address</label>
-                    <input type="text" name="address" id="address" value="{{ old('address', $card->address) }}" 
+                    <input type="text" name="address" id="address" @error('address') aria-invalid="true" aria-describedby="address-error" @enderror value="{{ old('address', $card->address) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('address')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p id="address-error" role="alert" class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="phone" class="block text-sm font-medium text-primary-dark mb-2">Phone</label>
-                    <input type="text" name="phone" id="phone" value="{{ old('phone', $card->phone) }}" 
+                    <input type="text" name="phone" id="phone" @error('phone') aria-invalid="true" aria-describedby="phone-error" @enderror value="{{ old('phone', $card->phone) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('phone')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="phone-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="email_work" class="block text-sm font-medium text-primary-dark mb-2">Email (Work)</label>
-                    <input type="email" name="email_work" id="email_work" value="{{ old('email_work', $card->email_work) }}" 
+                    <input type="email" name="email_work" id="email_work" @error('email_work') aria-invalid="true" aria-describedby="email_work-error" @enderror value="{{ old('email_work', $card->email_work) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('email_work')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="email_work-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="email_personal" class="block text-sm font-medium text-primary-dark mb-2">Email (Personal)</label>
-                    <input type="email" name="email_personal" id="email_personal" value="{{ old('email_personal', $card->email_personal) }}" 
+                    <input type="email" name="email_personal" id="email_personal" @error('email_personal') aria-invalid="true" aria-describedby="email_personal-error" @enderror value="{{ old('email_personal', $card->email_personal) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('email_personal')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="email_personal-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="email_extra1" class="block text-sm font-medium text-primary-dark mb-2">Email (Extra 1)</label>
-                    <input type="email" name="email_extra1" id="email_extra1" value="{{ old('email_extra1', $card->email_extra1) }}" 
+                    <input type="email" name="email_extra1" id="email_extra1" @error('email_extra1') aria-invalid="true" aria-describedby="email_extra1-error" @enderror value="{{ old('email_extra1', $card->email_extra1) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('email_extra1')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="email_extra1-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="email_extra2" class="block text-sm font-medium text-primary-dark mb-2">Email (Extra 2)</label>
-                    <input type="email" name="email_extra2" id="email_extra2" value="{{ old('email_extra2', $card->email_extra2) }}" 
+                    <input type="email" name="email_extra2" id="email_extra2" @error('email_extra2') aria-invalid="true" aria-describedby="email_extra2-error" @enderror value="{{ old('email_extra2', $card->email_extra2) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('email_extra2')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="email_extra2-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="email_extra3" class="block text-sm font-medium text-primary-dark mb-2">Email (Extra 3)</label>
-                    <input type="email" name="email_extra3" id="email_extra3" value="{{ old('email_extra3', $card->email_extra3) }}" 
+                    <input type="email" name="email_extra3" id="email_extra3" @error('email_extra3') aria-invalid="true" aria-describedby="email_extra3-error" @enderror value="{{ old('email_extra3', $card->email_extra3) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">
                     @error('email_extra3')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="email_extra3-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="birthday" class="block text-sm font-medium text-primary-dark mb-2">Birthday (dd-mm-yyyy)</label>
-                    <input type="text" name="birthday_display" id="birthday" placeholder="dd-mm-yyyy" value="{{ old('birthday', $card->birthday?->format('d-m-Y')) }}" 
+                    <input type="text" name="birthday_display" id="birthday" @error('birthday') aria-invalid="true" aria-describedby="birthday-error" @enderror placeholder="dd-mm-yyyy" value="{{ old('birthday', $card->birthday?->format('d-m-Y')) }}"
                            class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger"
                            pattern="\d{2}-\d{2}-\d{4}">
                     <input type="hidden" name="birthday" id="birthday_hidden" value="{{ old('birthday', $card->birthday?->format('Y-m-d')) }}">
                     <p class="text-primary-danger text-xs mt-1">Enter date as dd-mm-yyyy (e.g., 25-12-1990)</p>
                     @error('birthday')
-                        <p class="text-primary-danger text-sm mt-1">{{ $message }}</p>
+                        <p id="birthday-error" role="alert" class="text-primary-danger text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div class="mb-6">
                     <label for="notes" class="block text-sm font-medium text-primary-dark mb-2">Notes</label>
-                    <textarea name="notes" id="notes" rows="4" 
+                    <textarea name="notes" id="notes" @error('notes') aria-invalid="true" aria-describedby="notes-error" @enderror rows="4"
                               class="w-full px-4 py-2 border border-primary-accent rounded-lg focus:outline-none focus:border-primary-danger">{{ old('notes', $card->notes) }}</textarea>
                     @error('notes')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p id="notes-error" role="alert" class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
