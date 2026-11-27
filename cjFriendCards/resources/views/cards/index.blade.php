@@ -17,6 +17,10 @@
     <div id="grid-view" class="terminal-card-grid">
         @foreach ($cards as $card)
             <article class="terminal-panel terminal-card">
+                <form class="terminal-card-delete-form" action="{{ route('cards.destroy', $card) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                    @csrf @method('DELETE')
+                    <button class="terminal-card-delete" type="submit" title="Delete card" aria-label="Delete {{ $card->full_name }}"><span aria-hidden="true">×</span></button>
+                </form>
                 <div class="terminal-panel-label">// FRIEND CARD</div>
                 <h2>{{ $card->full_name }}</h2><p class="terminal-muted">{{ '@' . $card->unique_name }}</p>
                 <dl class="terminal-details">
@@ -27,7 +31,6 @@
                 <div class="terminal-card-actions">
                     <a class="terminal-button" href="{{ route('cards.show', $card) }}" aria-label="View {{ $card->full_name }}">[ view ]</a>
                     <a class="terminal-button" href="{{ route('cards.edit', $card) }}" aria-label="Edit {{ $card->full_name }}">[ edit ]</a>
-                    <form action="{{ route('cards.destroy', $card) }}" method="POST" onsubmit="return confirm('Are you sure?');">@csrf @method('DELETE')<button class="terminal-button terminal-danger" type="submit" aria-label="Delete {{ $card->full_name }}">[ delete ]</button></form>
                 </div>
             </article>
         @endforeach
@@ -38,7 +41,7 @@
             <tr><td><a href="{{ route('cards.show', $card) }}">{{ $card->full_name }}</a><div class="terminal-muted">{{ '@' . $card->unique_name }}</div></td><td><div class="terminal-card-actions">
                 <a class="terminal-button" href="{{ route('cards.show', $card) }}" aria-label="View {{ $card->full_name }}">[ view ]</a>
                 <a class="terminal-button" href="{{ route('cards.edit', $card) }}" aria-label="Edit {{ $card->full_name }}">[ edit ]</a>
-                <form action="{{ route('cards.destroy', $card) }}" method="POST" onsubmit="return confirm('Are you sure?');">@csrf @method('DELETE')<button class="terminal-button terminal-danger" type="submit" aria-label="Delete {{ $card->full_name }}">[ delete ]</button></form>
+                <form class="terminal-card-delete-form" action="{{ route('cards.destroy', $card) }}" method="POST" onsubmit="return confirm('Are you sure?');">@csrf @method('DELETE')<button class="terminal-card-delete" type="submit" title="Delete card" aria-label="Delete {{ $card->full_name }}"><span aria-hidden="true">×</span></button></form>
             </div></td></tr>
         @endforeach
         </tbody></table>
