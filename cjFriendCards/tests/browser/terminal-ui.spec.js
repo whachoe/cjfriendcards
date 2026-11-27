@@ -16,6 +16,22 @@ test('theme defaults to dark and persists across navigation and reload', async (
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('card delete control is a small accessible X in the card top-right corner', async ({ page }) => {
+    await page.goto('/cards');
+    const card = page.locator('#grid-view .terminal-card').filter({ has: page.getByRole('heading', { name: 'Ada Lovelace' }) });
+    const deleteButton = card.getByRole('button', { name: 'Delete Ada Lovelace' });
+    await expect(deleteButton).toContainText('×');
+    await expect(page.locator('#grid-view')).not.toContainText('[ delete ]');
+    const cardBox = await card.boundingBox();
+    const deleteBox = await deleteButton.boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(deleteBox).not.toBeNull();
+    expect(deleteBox.width).toBeGreaterThanOrEqual(44);
+    expect(deleteBox.height).toBeGreaterThanOrEqual(44);
+    expect(deleteBox.x + deleteBox.width).toBeGreaterThan(cardBox.x + cardBox.width - 50);
+    expect(deleteBox.y).toBeLessThan(cardBox.y + 45);
+});
+
 test('cardbox supports accessible view switching and narrow screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/cards');

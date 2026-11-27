@@ -21,7 +21,11 @@
     </div>
 @else
     <div class="bg-primary-light rounded-lg shadow p-6 border border-primary-accent mb-6">
-        <div id="cy" style="width: 100%; height: 600px; background-color: white; border-radius: 0.5rem;"></div>
+        <div id="cy" class="terminal-graph" role="img" aria-label="Interactive relationship graph. Use the card list below for keyboard navigation."></div>
+        <section class="terminal-graph-list" aria-label="Cards in relationship graph">
+            <h2 class="text-lg font-semibold mb-2">Cards in this graph</h2>
+            <ul>@foreach ($cards as $card)<li><a href="{{ route('cards.show', $card) }}">{{ $card->full_name }}</a></li>@endforeach</ul>
+        </section>
     </div>
 
     <div class="bg-primary-light rounded-lg shadow p-6 border border-primary-accent">
@@ -54,7 +58,7 @@
 @endsection
 
 @push('scripts')
-@vite(['resources/js/cytoscape.min.js'])
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
 <script>
     @if(!$cards->isEmpty())
     document.addEventListener('DOMContentLoaded', function() {
@@ -63,9 +67,9 @@
             @foreach($cards as $card)
             {
                 data: {
-                    id: '{{ $card->unique_name }}',
-                    label: '{{ $card->full_name }}',
-                    url: '{{ route('cards.show', $card) }}'
+                    id: {{ Illuminate\Support\Js::from($card->unique_name) }},
+                    label: {{ Illuminate\Support\Js::from($card->full_name) }},
+                    url: {{ Illuminate\Support\Js::from(route('cards.show', $card)) }}
                 }
             },
             @endforeach
@@ -76,9 +80,9 @@
                 @foreach($card->relationships as $rel)
                 {
                     data: {
-                        source: '{{ in_array($rel->relationship_type, ["parent", "child"]) ? $rel->relatedCard->unique_name : $card->unique_name }}',
-                        target: '{{ in_array($rel->relationship_type, ["parent", "child"]) ? $card->unique_name : $rel->relatedCard->unique_name }}',
-                        label: '{{ $rel->relationship_type }}',
+                        source: {{ Illuminate\Support\Js::from($card->unique_name) }},
+                        target: {{ Illuminate\Support\Js::from($rel->relatedCard->unique_name) }},
+                        label: {{ Illuminate\Support\Js::from($rel->relationship_type) }},
                         isParentChild: {{ in_array($rel->relationship_type, ['parent', 'child']) ? 'true' : 'false' }}
                     }
                 },
@@ -86,7 +90,9 @@
             @endforeach
         ];
 
-        // Initialize Cytoscape
+        // Initialize Cytoscape using theme tokens; keep its state on theme changes.
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const themeColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
         const cy = cytoscape({
             container: document.getElementById('cy'),
             elements: {
@@ -149,16 +155,21 @@
                 name: 'breadthfirst',
                 directed: true,
                 spacingFactor: 1.5,
-                animate: true,
-                animationDuration: 500,
-                avoidOverlap: true,
-                nodeDimensionsIncludeLabels: true,
-                roots: undefined,
-                maximal: false,
-                circle: false,
-                grid: false
+                animate: !reducedMotion.matches,
+                animationDuration: 500
             }
         });
+
+        function updateGraphTheme() {
+            cy.style()
+                .selector('node').style({ 'background-color': themeColor('--term-accent'), 'border-color': themeColor('--term-border'), 'color': themeColor('--term-action-text'), 'text-outline-width': 0 })
+                .selector('edge').style({ 'line-color': themeColor('--term-border'), 'target-arrow-color': themeColor('--term-accent'), 'color': themeColor('--term-text'), 'text-background-color': themeColor('--term-surface'), 'text-background-opacity': 1 })
+                .selector('edge[isParentChild = true]').style({ 'line-color': themeColor('--term-accent') })
+                .selector('node:selected').style({ 'background-color': themeColor('--term-danger'), 'border-color': themeColor('--term-accent') })
+                .update();
+        }
+        updateGraphTheme();
+        document.addEventListener('cjfriendcards:themechange', updateGraphTheme);
 
         // Make nodes clickable
         cy.on('tap', 'node', function(evt) {
@@ -175,16 +186,10 @@
                 name: 'breadthfirst',
                 directed: true,
                 spacingFactor: 1.5,
-                animate: true,
-                animationDuration: 500,
-                avoidOverlap: true,
-                nodeDimensionsIncludeLabels: true,
-                roots: undefined,
-                maximal: false,
-                circle: false,
-                grid: false
+                animate: !reducedMotion.matches,
+                animationDuration: 500
             }).run();
-
+            
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
@@ -197,10 +202,10 @@
         document.getElementById('layout-circle').addEventListener('click', function() {
             cy.layout({
                 name: 'circle',
-                animate: true,
+                animate: !reducedMotion.matches,
                 animationDuration: 500
             }).run();
-
+            
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
@@ -213,10 +218,10 @@
         document.getElementById('layout-grid').addEventListener('click', function() {
             cy.layout({
                 name: 'grid',
-                animate: true,
+                animate: !reducedMotion.matches,
                 animationDuration: 500
             }).run();
-
+            
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
