@@ -1,40 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'cjFriendCards')</title>
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('cjfriendcards-theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+        } catch (error) { /* Default to dark when storage is unavailable. */ }
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://unpkg.com/htmx.org"></script>
 </head>
-<body class="bg-primary-light">    
-    <nav class="bg-primary-dark shadow">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center gap-1">
-                    <img src="{{ asset('logo.svg') }}" alt="cjFriendCards Logo" width="60" height="60">
-                    <a href="{{ route('cards.index') }}" class="text-2xl font-bold text-primary-light">cjFriendCards</a>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="{{ route('cards.index') }}" class="text-primary-light hover:text-primary-accent">Cards</a>
-                    <a href="{{ route('cards.birthday-calendar') }}" class="text-primary-light hover:text-primary-accent">Birthdays</a>
-                    <a href="{{ route('cards.relationship-graph') }}" class="text-primary-light hover:text-primary-accent">Graph</a>
-                    <a href="{{ route('cards.create') }}" class="bg-primary-accent rounded hover:brightness-110 transition">New Card</a>
-                </div>
-            </div>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="terminal-header">
+        <div class="terminal-header-inner">
+            <a class="terminal-brand" href="{{ route('cards.index') }}"><span aria-hidden="true">╭─ </span>cjFriendCards<span aria-hidden="true"> ─╮</span></a>
+            <button id="theme-toggle" class="terminal-theme-toggle" type="button" aria-label="Use light theme" aria-pressed="false">[ <span aria-hidden="true">☾</span> <span class="theme-label">dark</span> ]</button>
+            <nav class="terminal-nav" aria-label="Main navigation">
+                <a href="{{ route('cards.index') }}">[ cards ]</a>
+                <a href="{{ route('cards.birthday-calendar') }}">[ birthdays ]</a>
+                <a href="{{ route('cards.relationship-graph') }}">[ graph ]</a>
+                <a class="terminal-nav-primary" href="{{ route('cards.create') }}">[ + new card ]</a>
+            </nav>
         </div>
-    </nav>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    </header>
+    <main id="main-content" class="terminal-main">
         @if ($message = Session::get('success'))
-            <div class="mb-4 p-4 bg-primary-secondary border border-primary-accent text-primary-dark rounded">
-                {{ $message }}
-            </div>
+            <div class="terminal-notice" role="status">{{ $message }}</div>
         @endif
-
         @yield('content')
-    </div>
-
+    </main>
     @stack('scripts')
 </body>
 </html>

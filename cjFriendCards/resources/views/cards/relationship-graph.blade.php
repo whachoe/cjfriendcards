@@ -184,7 +184,7 @@
                 circle: false,
                 grid: false
             }).run();
-            
+
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
@@ -200,7 +200,7 @@
                 animate: true,
                 animationDuration: 500
             }).run();
-            
+
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
@@ -216,7 +216,7 @@
                 animate: true,
                 animationDuration: 500
             }).run();
-            
+
             // Update button states
             document.querySelectorAll('[id^="layout-"]').forEach(btn => {
                 btn.classList.remove('bg-primary-accent', 'text-white');
