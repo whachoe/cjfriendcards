@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Card;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class CardExportIcalTest extends TestCase
@@ -101,25 +102,29 @@ class CardExportIcalTest extends TestCase
     /**
      * Test that birthday events include age calculation.
      */
-    public function test_birthday_event_includes_age(): void
+    public function test_birthday_event_includes_age_on_the_next_birthday(): void
     {
-        Card::create([
-            'unique_name' => 'johndoe',
-            'first_name' => 'John',
-            'last_name' => 'Doe',
-            'birthday' => '1990-05-15',
-        ]);
+        Carbon::setTestNow('2026-11-27 12:00:00');
 
-        $response = $this->get('/api/v1/export/birthdays/ical');
+        try {
+            Card::create([
+                'unique_name' => 'johndoe',
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'birthday' => '1990-05-15',
+            ]);
 
-        $response->assertStatus(200);
-        $content = $response->getContent();
+            $response = $this->get('/api/v1/export/birthdays/ical');
 
-        $age = now()->year - 1990;
+            $response->assertStatus(200);
+            $content = $response->getContent();
 
-        // Verify that description includes age information
-        $this->assertStringContainsString('DESCRIPTION:John Doe turns', $content);
-        $this->assertStringContainsString("$age years old", $content);
+            // His next birthday is May 15, 2027, when he turns 37.
+            $this->assertStringContainsString('DTSTART;VALUE=DATE:20270515', $content);
+            $this->assertStringContainsString('DESCRIPTION:John Doe turns 37 years old', $content);
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 
     /**
